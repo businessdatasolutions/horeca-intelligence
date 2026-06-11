@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Museumhoreca · Stuurdashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- NAV-RAIL -->
+    <nav class="rail">
+      <div class="brand">
+        <div class="crest">Paleis Het Loo<br><b>Horeca</b></div>
+        <div class="sub">Stuurdashboard</div>
+      </div>
+
+      <div class="nav-group">Sturen</div>
+      <button class="nav-item active" data-view="overzicht"><span class="dot dot-goed"></span>Overzicht</button>
+
+      <div class="nav-group">Segmenten</div>
+      <button class="nav-item" data-view="daghoreca"><span class="dot dot-goed"></span>Daghoreca</button>
+      <button class="nav-item" data-view="bezoekers"><span class="dot dot-letop"></span>Bezoekers</button>
+      <button class="nav-item" data-view="menu"><span class="dot dot-neutraal"></span>Menu</button>
+      <button class="nav-item" data-view="banqueting"><span class="dot dot-goed"></span>Banqueting</button>
+      <button class="nav-item" data-view="gastbeleving"><span class="dot dot-goed"></span>Gastbeleving</button>
+
+      <div class="nav-group">Inrichting</div>
+      <button class="nav-item" data-view="database"><span class="dot dot-neutraal"></span>Database</button>
+
+      <div class="rail-foot">Demo · data-inrichting volgens Advies&nbsp;1.<br>Lokaal in je browser (LocalStorage).</div>
+    </nav>
+
+    <!-- MAIN -->
+    <div class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="page-title">Overzicht</h1>
+          <div class="ctx" id="page-ctx">Paleis Het Loo · museumhoreca</div>
+        </div>
+        <div class="filters">
+          <div class="filter">
+            <label>Periode</label>
+            <div class="seg" id="period-seg">
+              <button data-dagen="7">7 dagen</button>
+              <button data-dagen="30" class="on">30 dagen</button>
+              <button data-dagen="90">90 dagen</button>
+            </div>
+          </div>
+          <div class="filter" id="outlet-filter">
+            <label>Outlet</label>
+            <select class="filter-select" id="outlet-select">
+              <option value="0">Alle outlets</option>
+            </select>
+          </div>
+        </div>
+      </header>
+
+      <main class="content" id="content"><!-- dynamisch --></main>
+    </div>
+  </div>
+
+  <!-- DEEP-DIVE DRAWER -->
+  <div class="scrim" id="scrim"></div>
+  <aside class="drawer" id="drawer" aria-label="Deep-dive">
+    <div class="drawer-head">
+      <div class="eyebrow" id="dd-eyebrow">Deep-dive</div>
+      <h2 id="dd-title">KPI</h2>
+      <button class="drawer-close" id="drawer-close" aria-label="Sluiten">×</button>
+    </div>
+    <div class="drawer-body" id="drawer-body"><!-- dynamisch --></div>
+  </aside>
+
+  <!-- LAGEN: database → backend → frontend -->
+  <script src="database.js"></script>
+  <script src="backend.js"></script>
+  <script src="frontend.js"></script>
+</body>
+</html>
